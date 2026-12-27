@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026/12/27 阪神 04R </title>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 20px;
+      background-color: #fafafa;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .tabs {
+      margin-bottom: 15px;
+    }
+
+    .tab-button {
+      padding: 9px 12px;
+      margin-right: 6px;
+      border: 1px solid #ccc;
+      background-color: #f0f0f0;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .tab-button.active {
+      background-color: #333;
+      color: #fff;
+      border-color: #333;
+    }
+
+    .tab-content {
+      display: none;
+      background-color: #fff;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+      text-align: right;
+    }
+
+    th {
+      background-color: #eee;
+    }
+
+    td:first-child, th:first-child {
+      text-align: center;
+    }
+
+    .no-data {
+      color: #999;
+      font-style: italic;
+      padding: 10px;
+    }
+
+    @media (max-width: 600px) {
+      table {
+        font-size: 11px;
+      }
+
+      th, td {
+        padding: 3px 5px;
+      }
+    }
+    th {
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    th.asc::after { content: " ▲"; }
+    th.desc::after { content: " ▼"; }
+
+    .race-list-link {
+      margin-bottom: 12px;
+    }
+
+    .race-list-link a {
+      display: inline-block;
+      font-size: 14px;
+      color: #4a90e2;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .race-list-link a:hover {
+      background-color: #eef5ff;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>2026/12/27 阪神 04R</h1>
+
+  <!-- 一覧リンク -->
+  <div class="race-list-link">
+    <a href="20261227_list.html">← 当日のレース一覧へ</a>
+  </div>
+
+  <!-- 券種タブ -->
+  <div class="tabs">
+    <button class="tab-button active" onclick="showTab('tansho')">単勝</button>
+    <button class="tab-button" onclick="showTab('umaren')">馬連</button>
+    <button class="tab-button" onclick="showTab('umatan')">馬単</button>
+    <button class="tab-button" onclick="showTab('sanrenpuku')">三連複</button>
+    <button class="tab-button" onclick="showTab('sanrentan')">三連単</button>
+  </div>
+
+  <!-- 単勝 -->
+  <div id="tansho" class="tab-content active">
+    <h2>単勝</h2>
+    <table>
+      <thead>
+        <tr>
+          <th onclick="sortTable(this, 0)">馬1</th>
+          <th onclick="sortTable(this, 1)">予O</th>
+          <th onclick="sortTable(this, 2)">変R</th>
+          <th onclick="sortTable(this, 3)">S3%</th>
+          <th onclick="sortTable(this, 4)">S2%</th>
+          <th onclick="sortTable(this, 5)">票2</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 馬連 -->
+  <div id="umaren" class="tab-content">
+    <h2>馬連</h2>
+    <table>
+      <thead>
+        <tr>
+          <th onclick="sortTable(this, 0)">馬1</th>
+          <th onclick="sortTable(this, 1)">馬2</th>
+          <th onclick="sortTable(this, 2)">予O</th>
+          <th onclick="sortTable(this, 3)">変R</th>
+          <th onclick="sortTable(this, 4)">S3%</th>
+          <th onclick="sortTable(this, 5)">S2%</th>
+          <th onclick="sortTable(this, 6)">票2</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 馬単 -->
+  <div id="umatan" class="tab-content">
+    <h2>馬単</h2>
+    <table>
+      <thead>
+        <tr>
+          <th onclick="sortTable(this, 0)">馬1</th>
+          <th onclick="sortTable(this, 1)">馬2</th>
+          <th onclick="sortTable(this, 2)">予O</th>
+          <th onclick="sortTable(this, 3)">変R</th>
+          <th onclick="sortTable(this, 4)">S3%</th>
+          <th onclick="sortTable(this, 5)">S2%</th>
+          <th onclick="sortTable(this, 6)">票2</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 三連複 -->
+  <div id="sanrenpuku" class="tab-content">
+    <h2>三連複</h2>
+    <table>
+      <thead>
+        <tr>
+          <th onclick="sortTable(this, 0)">馬1</th>
+          <th onclick="sortTable(this, 1)">馬2</th>
+          <th onclick="sortTable(this, 2)">馬3</th>
+          <th onclick="sortTable(this, 3)">予O</th>
+          <th onclick="sortTable(this, 4)">変R</th>
+          <th onclick="sortTable(this, 5)">S3%</th>
+          <th onclick="sortTable(this, 6)">S2%</th>
+          <th onclick="sortTable(this, 7)">票2</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 三連単 -->
+  <div id="sanrentan" class="tab-content">
+    <h2>三連単</h2>
+    <table>
+      <thead>
+        <tr>
+          <th onclick="sortTable(this, 0)">馬1</th>
+          <th onclick="sortTable(this, 1)">馬2</th>
+          <th onclick="sortTable(this, 2)">馬3</th>
+          <th onclick="sortTable(this, 3)">予O</th>
+          <th onclick="sortTable(this, 4)">変R</th>
+          <th onclick="sortTable(this, 5)">S3%</th>
+          <th onclick="sortTable(this, 6)">S2%</th>
+          <th onclick="sortTable(this, 7)">票2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>5</td><td>8</td><td>11</td><td>14776.6</td><td>0.433</td><td>0.00</td><td>0.00</td><td>59</td></tr>
+<tr><td>11</td><td>8</td><td>5</td><td>12040.9</td><td>0.250</td><td>0.01</td><td>0.01</td><td>75</td></tr>
+<tr><td>11</td><td>5</td><td>8</td><td>8583.1</td><td>0.224</td><td>0.01</td><td>0.01</td><td>97</td></tr>
+<tr><td>8</td><td>5</td><td>11</td><td>26599.2</td><td>0.217</td><td>0.00</td><td>0.00</td><td>38</td></tr>
+<tr><td>5</td><td>11</td><td>8</td><td>8562.8</td><td>0.194</td><td>0.01</td><td>0.01</td><td>102</td></tr>
+<tr><td>4</td><td>2</td><td>11</td><td>30878.0</td><td>0.190</td><td>0.00</td><td>0.00</td><td>34</td></tr>
+<tr><td>11</td><td>1</td><td>2</td><td>7487.7</td><td>0.167</td><td>0.01</td><td>0.01</td><td>115</td></tr>
+<tr><td>7</td><td>11</td><td>8</td><td>10469.9</td><td>0.164</td><td>0.01</td><td>0.01</td><td>88</td></tr>
+<tr><td>8</td><td>11</td><td>1</td><td>25191.1</td><td>0.154</td><td>0.00</td><td>0.00</td><td>41</td></tr>
+<tr><td>11</td><td>1</td><td>8</td><td>11451.9</td><td>0.154</td><td>0.01</td><td>0.01</td><td>82</td></tr>
+<tr><td>1</td><td>11</td><td>8</td><td>12926.0</td><td>0.143</td><td>0.01</td><td>0.01</td><td>77</td></tr>
+<tr><td>5</td><td>4</td><td>11</td><td>4604.2</td><td>0.130</td><td>0.01</td><td>0.01</td><td>179</td></tr>
+<tr><td>11</td><td>2</td><td>1</td><td>8826.5</td><td>0.123</td><td>0.01</td><td>0.01</td><td>100</td></tr>
+<tr><td>1</td><td>8</td><td>11</td><td>17497.6</td><td>0.118</td><td>0.00</td><td>0.00</td><td>52</td></tr>
+<tr><td>11</td><td>8</td><td>1</td><td>14048.9</td><td>0.116</td><td>0.01</td><td>0.00</td><td>66</td></tr>
+<tr><td>9</td><td>8</td><td>2</td><td>3018.7</td><td>0.115</td><td>0.02</td><td>0.02</td><td>281</td></tr>
+<tr><td>11</td><td>7</td><td>8</td><td>12513.3</td><td>0.113</td><td>0.01</td><td>0.01</td><td>81</td></tr>
+<tr><td>8</td><td>1</td><td>11</td><td>26057.5</td><td>0.111</td><td>0.00</td><td>0.00</td><td>41</td></tr>
+<tr><td>9</td><td>2</td><td>8</td><td>2377.8</td><td>0.111</td><td>0.02</td><td>0.03</td><td>346</td></tr>
+<tr><td>9</td><td>8</td><td>1</td><td>1784.4</td><td>0.105</td><td>0.03</td><td>0.03</td><td>466</td></tr>
+<tr><td>5</td><td>4</td><td>10</td><td>10117.1</td><td>0.100</td><td>0.01</td><td>0.01</td><td>91</td></tr>
+<tr><td>9</td><td>11</td><td>6</td><td>74.8</td><td>0.100</td><td>0.68</td><td>0.69</td><td>9500</td></tr>
+<tr><td>6</td><td>9</td><td>8</td><td>2180.2</td><td>0.097</td><td>0.03</td><td>0.03</td><td>391</td></tr>
+<tr><td>9</td><td>5</td><td>6</td><td>50.7</td><td>0.094</td><td>0.95</td><td>0.99</td><td>13648</td></tr>
+<tr><td>5</td><td>4</td><td>7</td><td>6275.2</td><td>0.093</td><td>0.01</td><td>0.01</td><td>146</td></tr>
+<tr><td>9</td><td>5</td><td>11</td><td>61.6</td><td>0.093</td><td>0.79</td><td>0.81</td><td>11166</td></tr>
+<tr><td>9</td><td>11</td><td>7</td><td>160.6</td><td>0.086</td><td>0.35</td><td>0.36</td><td>5007</td></tr>
+<tr><td>9</td><td>11</td><td>5</td><td>71.8</td><td>0.085</td><td>0.70</td><td>0.71</td><td>9827</td></tr>
+<tr><td>11</td><td>5</td><td>4</td><td>3530.3</td><td>0.081</td><td>0.02</td><td>0.02</td><td>240</td></tr>
+<tr><td>1</td><td>11</td><td>2</td><td>10191.9</td><td>0.081</td><td>0.01</td><td>0.01</td><td>92</td></tr>
+<tr><td>11</td><td>6</td><td>8</td><td>8484.6</td><td>0.080</td><td>0.01</td><td>0.01</td><td>111</td></tr>
+<tr><td>9</td><td>6</td><td>8</td><td>696.6</td><td>0.077</td><td>0.08</td><td>0.08</td><td>1152</td></tr>
+<tr><td>9</td><td>6</td><td>5</td><td>60.7</td><td>0.077</td><td>0.92</td><td>0.95</td><td>13095</td></tr>
+<tr><td>4</td><td>11</td><td>2</td><td>26518.8</td><td>0.077</td><td>0.00</td><td>0.00</td><td>38</td></tr>
+<tr><td>9</td><td>11</td><td>3</td><td>32.4</td><td>0.077</td><td>1.45</td><td>1.50</td><td>20712</td></tr>
+<tr><td>9</td><td>5</td><td>3</td><td>26.2</td><td>0.074</td><td>1.80</td><td>1.84</td><td>25456</td></tr>
+<tr><td>11</td><td>9</td><td>7</td><td>458.0</td><td>0.073</td><td>0.13</td><td>0.13</td><td>1773</td></tr>
+<tr><td>3</td><td>2</td><td>8</td><td>1272.4</td><td>0.072</td><td>0.04</td><td>0.04</td><td>553</td></tr>
+<tr><td>11</td><td>9</td><td>8</td><td>2388.3</td><td>0.071</td><td>0.02</td><td>0.03</td><td>353</td></tr>
+<tr><td>9</td><td>7</td><td>11</td><td>205.0</td><td>0.070</td><td>0.27</td><td>0.28</td><td>3836</td></tr>
+<tr><td>9</td><td>7</td><td>3</td><td>66.5</td><td>0.069</td><td>0.79</td><td>0.80</td><td>11041</td></tr>
+<tr><td>9</td><td>11</td><td>1</td><td>121.3</td><td>0.069</td><td>0.47</td><td>0.48</td><td>6577</td></tr>
+<tr><td>11</td><td>8</td><td>4</td><td>21695.2</td><td>0.069</td><td>0.00</td><td>0.00</td><td>42</td></tr>
+<tr><td>3</td><td>7</td><td>9</td><td>91.2</td><td>0.069</td><td>0.58</td><td>0.61</td><td>8392</td></tr>
+<tr><td>5</td><td>11</td><td>4</td><td>2990.0</td><td>0.068</td><td>0.02</td><td>0.02</td><td>280</td></tr>
+<tr><td>2</td><td>9</td><td>8</td><td>11387.2</td><td>0.068</td><td>0.01</td><td>0.01</td><td>86</td></tr>
+<tr><td>11</td><td>8</td><td>7</td><td>12779.9</td><td>0.067</td><td>0.01</td><td>0.00</td><td>66</td></tr>
+<tr><td>10</td><td>6</td><td>9</td><td>922.9</td><td>0.065</td><td>0.06</td><td>0.06</td><td>774</td></tr>
+<tr><td>2</td><td>8</td><td>6</td><td>20857.9</td><td>0.065</td><td>0.00</td><td>0.00</td><td>45</td></tr>
+<tr><td>9</td><td>5</td><td>1</td><td>91.0</td><td>0.064</td><td>0.61</td><td>0.62</td><td>8573</td></tr>
+<tr><td>9</td><td>5</td><td>8</td><td>708.9</td><td>0.062</td><td>0.08</td><td>0.08</td><td>1127</td></tr>
+<tr><td>4</td><td>6</td><td>11</td><td>4913.9</td><td>0.062</td><td>0.01</td><td>0.01</td><td>189</td></tr>
+<tr><td>5</td><td>8</td><td>9</td><td>4089.1</td><td>0.062</td><td>0.01</td><td>0.02</td><td>213</td></tr>
+<tr><td>5</td><td>9</td><td>8</td><td>1874.0</td><td>0.061</td><td>0.03</td><td>0.03</td><td>456</td></tr>
+<tr><td>9</td><td>8</td><td>4</td><td>3258.1</td><td>0.060</td><td>0.02</td><td>0.02</td><td>266</td></tr>
+<tr><td>6</td><td>11</td><td>1</td><td>1321.3</td><td>0.060</td><td>0.04</td><td>0.04</td><td>608</td></tr>
+<tr><td>9</td><td>7</td><td>1</td><td>279.6</td><td>0.060</td><td>0.21</td><td>0.21</td><td>2921</td></tr>
+<tr><td>6</td><td>11</td><td>10</td><td>2145.7</td><td>0.059</td><td>0.03</td><td>0.03</td><td>393</td></tr>
+<tr><td>11</td><td>9</td><td>2</td><td>1423.7</td><td>0.059</td><td>0.04</td><td>0.04</td><td>567</td></tr>
+<tr><td>9</td><td>7</td><td>8</td><td>1244.2</td><td>0.059</td><td>0.05</td><td>0.05</td><td>648</td></tr>
+<tr><td>1</td><td>2</td><td>11</td><td>12561.4</td><td>0.058</td><td>0.01</td><td>0.01</td><td>75</td></tr>
+<tr><td>11</td><td>7</td><td>6</td><td>2562.4</td><td>0.058</td><td>0.02</td><td>0.02</td><td>329</td></tr>
+<tr><td>7</td><td>11</td><td>9</td><td>681.7</td><td>0.056</td><td>0.07</td><td>0.07</td><td>1012</td></tr>
+<tr><td>6</td><td>9</td><td>11</td><td>222.4</td><td>0.056</td><td>0.25</td><td>0.25</td><td>3438</td></tr>
+<tr><td>9</td><td>10</td><td>5</td><td>203.3</td><td>0.055</td><td>0.28</td><td>0.28</td><td>3847</td></tr>
+<tr><td>9</td><td>5</td><td>10</td><td>118.6</td><td>0.054</td><td>0.41</td><td>0.41</td><td>5693</td></tr>
+<tr><td>7</td><td>9</td><td>8</td><td>3796.6</td><td>0.054</td><td>0.02</td><td>0.02</td><td>241</td></tr>
+<tr><td>9</td><td>3</td><td>5</td><td>14.9</td><td>0.054</td><td>3.18</td><td>3.25</td><td>44861</td></tr>
+<tr><td>9</td><td>6</td><td>2</td><td>471.4</td><td>0.053</td><td>0.12</td><td>0.12</td><td>1636</td></tr>
+<tr><td>8</td><td>6</td><td>9</td><td>6719.3</td><td>0.053</td><td>0.01</td><td>0.01</td><td>136</td></tr>
+<tr><td>11</td><td>5</td><td>7</td><td>1883.3</td><td>0.053</td><td>0.03</td><td>0.03</td><td>438</td></tr>
+<tr><td>11</td><td>4</td><td>8</td><td>16352.2</td><td>0.053</td><td>0.00</td><td>0.00</td><td>55</td></tr>
+<tr><td>2</td><td>11</td><td>9</td><td>3201.9</td><td>0.053</td><td>0.02</td><td>0.02</td><td>248</td></tr>
+<tr><td>11</td><td>7</td><td>9</td><td>750.2</td><td>0.052</td><td>0.08</td><td>0.08</td><td>1052</td></tr>
+<tr><td>9</td><td>6</td><td>3</td><td>29.0</td><td>0.052</td><td>1.95</td><td>1.99</td><td>27408</td></tr>
+<tr><td>7</td><td>11</td><td>6</td><td>2432.6</td><td>0.051</td><td>0.02</td><td>0.02</td><td>313</td></tr>
+<tr><td>1</td><td>9</td><td>8</td><td>3922.9</td><td>0.051</td><td>0.02</td><td>0.02</td><td>229</td></tr>
+<tr><td>9</td><td>3</td><td>11</td><td>17.4</td><td>0.050</td><td>2.72</td><td>2.78</td><td>38330</td></tr>
+<tr><td>9</td><td>6</td><td>11</td><td>64.3</td><td>0.049</td><td>0.75</td><td>0.76</td><td>10487</td></tr>
+<tr><td>6</td><td>9</td><td>7</td><td>305.8</td><td>0.048</td><td>0.16</td><td>0.16</td><td>2229</td></tr>
+<tr><td>5</td><td>11</td><td>10</td><td>1684.5</td><td>0.048</td><td>0.03</td><td>0.03</td><td>422</td></tr>
+<tr><td>9</td><td>7</td><td>6</td><td>160.8</td><td>0.047</td><td>0.35</td><td>0.35</td><td>4891</td></tr>
+<tr><td>10</td><td>9</td><td>6</td><td>681.9</td><td>0.047</td><td>0.08</td><td>0.08</td><td>1040</td></tr>
+<tr><td>9</td><td>5</td><td>2</td><td>467.2</td><td>0.047</td><td>0.12</td><td>0.12</td><td>1624</td></tr>
+<tr><td>5</td><td>9</td><td>7</td><td>328.7</td><td>0.047</td><td>0.17</td><td>0.17</td><td>2340</td></tr>
+<tr><td>9</td><td>7</td><td>5</td><td>154.8</td><td>0.047</td><td>0.37</td><td>0.37</td><td>5112</td></tr>
+<tr><td>6</td><td>8</td><td>2</td><td>14739.3</td><td>0.047</td><td>0.00</td><td>0.00</td><td>62</td></tr>
+<tr><td>7</td><td>9</td><td>11</td><td>537.6</td><td>0.046</td><td>0.11</td><td>0.11</td><td>1466</td></tr>
+<tr><td>5</td><td>10</td><td>4</td><td>7247.3</td><td>0.046</td><td>0.01</td><td>0.01</td><td>125</td></tr>
+<tr><td>9</td><td>11</td><td>10</td><td>168.5</td><td>0.046</td><td>0.33</td><td>0.34</td><td>4651</td></tr>
+<tr><td>11</td><td>7</td><td>5</td><td>2373.7</td><td>0.045</td><td>0.03</td><td>0.03</td><td>349</td></tr>
+<tr><td>9</td><td>6</td><td>7</td><td>97.5</td><td>0.045</td><td>0.50</td><td>0.51</td><td>6986</td></tr>
+<tr><td>2</td><td>9</td><td>11</td><td>2420.9</td><td>0.045</td><td>0.02</td><td>0.02</td><td>322</td></tr>
+<tr><td>6</td><td>8</td><td>9</td><td>4284.8</td><td>0.044</td><td>0.01</td><td>0.01</td><td>194</td></tr>
+<tr><td>9</td><td>5</td><td>7</td><td>96.5</td><td>0.044</td><td>0.52</td><td>0.53</td><td>7254</td></tr>
+<tr><td>9</td><td>2</td><td>11</td><td>946.2</td><td>0.044</td><td>0.06</td><td>0.06</td><td>823</td></tr>
+<tr><td>9</td><td>6</td><td>1</td><td>83.3</td><td>0.044</td><td>0.57</td><td>0.58</td><td>8073</td></tr>
+<tr><td>4</td><td>5</td><td>11</td><td>6729.5</td><td>0.043</td><td>0.01</td><td>0.01</td><td>132</td></tr>
+<tr><td>10</td><td>8</td><td>1</td><td>33106.0</td><td>0.043</td><td>0.00</td><td>0.00</td><td>33</td></tr>
+<tr><td>9</td><td>3</td><td>6</td><td>14.1</td><td>0.042</td><td>3.31</td><td>3.39</td><td>46749</td></tr>
+<tr><td>9</td><td>3</td><td>7</td><td>33.4</td><td>0.041</td><td>1.48</td><td>1.50</td><td>20712</td></tr>
+<tr><td>9</td><td>8</td><td>5</td><td>1517.3</td><td>0.041</td><td>0.04</td><td>0.04</td><td>556</td></tr>
+<tr><td>8</td><td>9</td><td>6</td><td>5130.8</td><td>0.041</td><td>0.01</td><td>0.01</td><td>173</td></tr>
+<tr><td>9</td><td>6</td><td>10</td><td>155.5</td><td>0.041</td><td>0.34</td><td>0.34</td><td>4715</td></tr>
+<tr><td>9</td><td>11</td><td>2</td><td>505.2</td><td>0.040</td><td>0.11</td><td>0.11</td><td>1564</td></tr>
+<tr><td>9</td><td>10</td><td>6</td><td>199.8</td><td>0.040</td><td>0.24</td><td>0.24</td><td>3365</td></tr>
+<tr><td>11</td><td>6</td><td>4</td><td>3027.9</td><td>0.040</td><td>0.02</td><td>0.02</td><td>289</td></tr>
+<tr><td>6</td><td>10</td><td>9</td><td>737.2</td><td>0.039</td><td>0.07</td><td>0.07</td><td>947</td></tr>
+<tr><td>6</td><td>9</td><td>10</td><td>438.4</td><td>0.039</td><td>0.13</td><td>0.12</td><td>1717</td></tr>
+<tr><td>9</td><td>10</td><td>3</td><td>83.7</td><td>0.039</td><td>0.61</td><td>0.61</td><td>8406</td></tr>
+<tr><td>7</td><td>2</td><td>11</td><td>12021.3</td><td>0.037</td><td>0.01</td><td>0.01</td><td>77</td></tr>
+<tr><td>1</td><td>10</td><td>2</td><td>26806.2</td><td>0.037</td><td>0.00</td><td>0.00</td><td>38</td></tr>
+<tr><td>6</td><td>5</td><td>1</td><td>811.3</td><td>0.037</td><td>0.07</td><td>0.07</td><td>932</td></tr>
+<tr><td>9</td><td>1</td><td>3</td><td>41.9</td><td>0.036</td><td>1.08</td><td>1.09</td><td>15112</td></tr>
+<tr><td>9</td><td>10</td><td>1</td><td>300.6</td><td>0.036</td><td>0.19</td><td>0.19</td><td>2583</td></tr>
+<tr><td>8</td><td>9</td><td>2</td><td>12412.5</td><td>0.035</td><td>0.01</td><td>0.01</td><td>81</td></tr>
+<tr><td>11</td><td>9</td><td>6</td><td>263.1</td><td>0.035</td><td>0.21</td><td>0.22</td><td>2975</td></tr>
+<tr><td>9</td><td>3</td><td>10</td><td>40.0</td><td>0.035</td><td>1.20</td><td>1.20</td><td>16535</td></tr>
+<tr><td>5</td><td>9</td><td>4</td><td>575.9</td><td>0.035</td><td>0.09</td><td>0.10</td><td>1316</td></tr>
+<tr><td>6</td><td>11</td><td>5</td><td>873.7</td><td>0.034</td><td>0.06</td><td>0.06</td><td>887</td></tr>
+<tr><td>7</td><td>6</td><td>11</td><td>2511.1</td><td>0.033</td><td>0.02</td><td>0.02</td><td>340</td></tr>
+<tr><td>8</td><td>11</td><td>5</td><td>22702.6</td><td>0.033</td><td>0.00</td><td>0.00</td><td>42</td></tr>
+<tr><td>5</td><td>10</td><td>11</td><td>2309.5</td><td>0.033</td><td>0.03</td><td>0.03</td><td>346</td></tr>
+<tr><td>6</td><td>1</td><td>11</td><td>1451.5</td><td>0.032</td><td>0.04</td><td>0.04</td><td>572</td></tr>
+<tr><td>6</td><td>9</td><td>5</td><td>163.8</td><td>0.032</td><td>0.29</td><td>0.29</td><td>4065</td></tr>
+<tr><td>5</td><td>8</td><td>4</td><td>20040.9</td><td>0.031</td><td>0.00</td><td>0.00</td><td>45</td></tr>
+<tr><td>6</td><td>11</td><td>7</td><td>1706.3</td><td>0.031</td><td>0.04</td><td>0.04</td><td>502</td></tr>
+<tr><td>7</td><td>5</td><td>11</td><td>1958.5</td><td>0.031</td><td>0.03</td><td>0.03</td><td>412</td></tr>
+<tr><td>5</td><td>9</td><td>11</td><td>196.0</td><td>0.031</td><td>0.28</td><td>0.28</td><td>3844</td></tr>
+<tr><td>9</td><td>5</td><td>4</td><td>155.3</td><td>0.030</td><td>0.32</td><td>0.31</td><td>4348</td></tr>
+<tr><td>9</td><td>2</td><td>5</td><td>828.5</td><td>0.030</td><td>0.07</td><td>0.07</td><td>905</td></tr>
+<tr><td>6</td><td>5</td><td>11</td><td>713.1</td><td>0.029</td><td>0.08</td><td>0.08</td><td>1081</td></tr>
+<tr><td>2</td><td>11</td><td>1</td><td>18007.2</td><td>0.029</td><td>0.00</td><td>0.00</td><td>49</td></tr>
+<tr><td>5</td><td>11</td><td>1</td><td>1070.6</td><td>0.028</td><td>0.05</td><td>0.05</td><td>712</td></tr>
+<tr><td>9</td><td>8</td><td>7</td><td>2075.9</td><td>0.028</td><td>0.03</td><td>0.03</td><td>408</td></tr>
+<tr><td>7</td><td>11</td><td>10</td><td>4967.1</td><td>0.028</td><td>0.01</td><td>0.01</td><td>154</td></tr>
+<tr><td>9</td><td>7</td><td>2</td><td>950.3</td><td>0.027</td><td>0.06</td><td>0.06</td><td>838</td></tr>
+<tr><td>2</td><td>6</td><td>8</td><td>17662.1</td><td>0.027</td><td>0.00</td><td>0.00</td><td>52</td></tr>
+<tr><td>11</td><td>2</td><td>4</td><td>17810.3</td><td>0.027</td><td>0.00</td><td>0.00</td><td>52</td></tr>
+<tr><td>11</td><td>7</td><td>2</td><td>8813.0</td><td>0.027</td><td>0.01</td><td>0.01</td><td>106</td></tr>
+<tr><td>9</td><td>11</td><td>4</td><td>172.9</td><td>0.026</td><td>0.27</td><td>0.27</td><td>3702</td></tr>
+<tr><td>9</td><td>8</td><td>11</td><td>1501.8</td><td>0.026</td><td>0.04</td><td>0.04</td><td>546</td></tr>
+<tr><td>9</td><td>6</td><td>4</td><td>161.9</td><td>0.026</td><td>0.34</td><td>0.34</td><td>4716</td></tr>
+<tr><td>6</td><td>11</td><td>9</td><td>327.9</td><td>0.025</td><td>0.15</td><td>0.15</td><td>2076</td></tr>
+<tr><td>11</td><td>4</td><td>2</td><td>14379.6</td><td>0.024</td><td>0.00</td><td>0.00</td><td>59</td></tr>
+<tr><td>9</td><td>10</td><td>11</td><td>169.3</td><td>0.023</td><td>0.29</td><td>0.29</td><td>3968</td></tr>
+<tr><td>5</td><td>7</td><td>11</td><td>1685.5</td><td>0.023</td><td>0.03</td><td>0.04</td><td>484</td></tr>
+<tr><td>9</td><td>7</td><td>10</td><td>370.0</td><td>0.023</td><td>0.15</td><td>0.15</td><td>2134</td></tr>
+<tr><td>11</td><td>9</td><td>1</td><td>342.5</td><td>0.022</td><td>0.15</td><td>0.16</td><td>2203</td></tr>
+<tr><td>7</td><td>9</td><td>2</td><td>2888.6</td><td>0.022</td><td>0.02</td><td>0.02</td><td>315</td></tr>
+<tr><td>11</td><td>6</td><td>7</td><td>1863.8</td><td>0.022</td><td>0.03</td><td>0.03</td><td>447</td></tr>
+<tr><td>5</td><td>9</td><td>6</td><td>143.8</td><td>0.022</td><td>0.33</td><td>0.33</td><td>4538</td></tr>
+<tr><td>9</td><td>10</td><td>7</td><td>380.5</td><td>0.021</td><td>0.14</td><td>0.15</td><td>2014</td></tr>
+<tr><td>9</td><td>2</td><td>1</td><td>989.6</td><td>0.020</td><td>0.06</td><td>0.05</td><td>756</td></tr>
+<tr><td>11</td><td>9</td><td>5</td><td>249.5</td><td>0.020</td><td>0.22</td><td>0.23</td><td>3119</td></tr>
+<tr><td>9</td><td>3</td><td>1</td><td>22.2</td><td>0.020</td><td>2.09</td><td>2.10</td><td>28996</td></tr>
+<tr><td>9</td><td>1</td><td>6</td><td>99.1</td><td>0.020</td><td>0.45</td><td>0.46</td><td>6299</td></tr>
+<tr><td>3</td><td>11</td><td>9</td><td>43.3</td><td>0.020</td><td>1.00</td><td>1.03</td><td>14190</td></tr>
+<tr><td>6</td><td>9</td><td>4</td><td>419.7</td><td>0.020</td><td>0.11</td><td>0.11</td><td>1553</td></tr>
+<tr><td>7</td><td>11</td><td>5</td><td>2245.9</td><td>0.020</td><td>0.03</td><td>0.03</td><td>358</td></tr>
+<tr><td>11</td><td>1</td><td>4</td><td>2869.6</td><td>0.020</td><td>0.02</td><td>0.02</td><td>288</td></tr>
+<tr><td>11</td><td>1</td><td>5</td><td>1464.3</td><td>0.019</td><td>0.04</td><td>0.04</td><td>528</td></tr>
+<tr><td>5</td><td>1</td><td>11</td><td>1077.6</td><td>0.018</td><td>0.05</td><td>0.05</td><td>702</td></tr>
+<tr><td>11</td><td>9</td><td>4</td><td>627.8</td><td>0.018</td><td>0.09</td><td>0.09</td><td>1257</td></tr>
+<tr><td>11</td><td>5</td><td>2</td><td>5265.5</td><td>0.017</td><td>0.01</td><td>0.01</td><td>161</td></tr>
+<tr><td>9</td><td>4</td><td>3</td><td>107.4</td><td>0.017</td><td>0.47</td><td>0.46</td><td>6416</td></tr>
+<tr><td>9</td><td>1</td><td>5</td><td>98.1</td><td>0.015</td><td>0.45</td><td>0.46</td><td>6324</td></tr>
+<tr><td>9</td><td>3</td><td>8</td><td>141.0</td><td>0.015</td><td>0.35</td><td>0.35</td><td>4877</td></tr>
+<tr><td>11</td><td>5</td><td>1</td><td>1400.4</td><td>0.015</td><td>0.04</td><td>0.04</td><td>560</td></tr>
+<tr><td>3</td><td>9</td><td>7</td><td>44.2</td><td>0.015</td><td>1.18</td><td>1.18</td><td>16293</td></tr>
+<tr><td>9</td><td>1</td><td>11</td><td>117.5</td><td>0.015</td><td>0.40</td><td>0.41</td><td>5627</td></tr>
+<tr><td>6</td><td>7</td><td>11</td><td>1912.9</td><td>0.013</td><td>0.03</td><td>0.03</td><td>429</td></tr>
+<tr><td>11</td><td>1</td><td>6</td><td>1878.5</td><td>0.012</td><td>0.03</td><td>0.03</td><td>458</td></tr>
+<tr><td>6</td><td>9</td><td>1</td><td>252.9</td><td>0.011</td><td>0.19</td><td>0.19</td><td>2572</td></tr>
+<tr><td>9</td><td>3</td><td>2</td><td>116.1</td><td>0.010</td><td>0.46</td><td>0.47</td><td>6437</td></tr>
+<tr><td>6</td><td>7</td><td>9</td><td>605.9</td><td>0.009</td><td>0.10</td><td>0.10</td><td>1321</td></tr>
+<tr><td>11</td><td>2</td><td>9</td><td>2492.8</td><td>0.009</td><td>0.02</td><td>0.02</td><td>314</td></tr>
+<tr><td>7</td><td>9</td><td>3</td><td>163.8</td><td>0.009</td><td>0.30</td><td>0.30</td><td>4125</td></tr>
+<tr><td>11</td><td>9</td><td>3</td><td>89.6</td><td>0.009</td><td>0.53</td><td>0.53</td><td>7285</td></tr>
+<tr><td>5</td><td>11</td><td>2</td><td>4881.4</td><td>0.008</td><td>0.01</td><td>0.01</td><td>169</td></tr>
+<tr><td>11</td><td>7</td><td>10</td><td>5080.5</td><td>0.008</td><td>0.01</td><td>0.01</td><td>176</td></tr>
+<tr><td>11</td><td>8</td><td>9</td><td>4631.6</td><td>0.007</td><td>0.01</td><td>0.01</td><td>193</td></tr>
+<tr><td>9</td><td>1</td><td>8</td><td>958.7</td><td>0.007</td><td>0.06</td><td>0.06</td><td>803</td></tr>
+<tr><td>9</td><td>1</td><td>7</td><td>193.8</td><td>0.007</td><td>0.25</td><td>0.26</td><td>3529</td></tr>
+<tr><td>3</td><td>11</td><td>7</td><td>241.7</td><td>0.007</td><td>0.21</td><td>0.21</td><td>2912</td></tr>
+<tr><td>9</td><td>2</td><td>6</td><td>816.3</td><td>0.006</td><td>0.07</td><td>0.07</td><td>912</td></tr>
+<tr><td>9</td><td>11</td><td>8</td><td>786.9</td><td>0.006</td><td>0.07</td><td>0.07</td><td>974</td></tr>
+<tr><td>7</td><td>3</td><td>9</td><td>186.1</td><td>0.004</td><td>0.27</td><td>0.27</td><td>3736</td></tr>
+<tr><td>6</td><td>11</td><td>4</td><td>2400.5</td><td>0.004</td><td>0.02</td><td>0.02</td><td>335</td></tr>
+<tr><td>5</td><td>3</td><td>11</td><td>252.0</td><td>0.003</td><td>0.19</td><td>0.19</td><td>2574</td></tr>
+<tr><td>3</td><td>9</td><td>11</td><td>25.0</td><td>0.003</td><td>1.95</td><td>1.96</td><td>27111</td></tr>
+<tr><td>11</td><td>6</td><td>1</td><td>1522.4</td><td>0.003</td><td>0.04</td><td>0.04</td><td>527</td></tr>
+<tr><td>7</td><td>9</td><td>6</td><td>461.9</td><td>0.002</td><td>0.12</td><td>0.12</td><td>1672</td></tr>
+<tr><td>6</td><td>9</td><td>2</td><td>1247.0</td><td>0.002</td><td>0.05</td><td>0.05</td><td>638</td></tr>
+<tr><td>5</td><td>7</td><td>9</td><td>468.1</td><td>0.002</td><td>0.10</td><td>0.10</td><td>1359</td></tr>
+<tr><td>3</td><td>7</td><td>11</td><td>330.3</td><td>0.001</td><td>0.17</td><td>0.17</td><td>2286</td></tr>
+<tr><td>5</td><td>6</td><td>11</td><td>673.8</td><td>0.001</td><td>0.09</td><td>0.08</td><td>1170</td></tr>
+<tr><td>3</td><td>11</td><td>4</td><td>460.0</td><td>0.001</td><td>0.12</td><td>0.12</td><td>1698</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- タブ切り替えJS -->
+<!--  <script>-->
+<!--    function showTab(tabId) {-->
+<!--      document.querySelectorAll('.tab-content').forEach(function(el) {-->
+<!--        el.classList.remove('active');-->
+<!--      });-->
+
+<!--      document.querySelectorAll('.tab-button').forEach(function(el) {-->
+<!--        el.classList.remove('active');-->
+<!--      });-->
+
+<!--      document.getElementById(tabId).classList.add('active');-->
+
+<!--      document.querySelector(-->
+<!--        '.tab-button[onclick="showTab(\\'' + tabId + '\\')"]'-->
+<!--      ).classList.add('active');-->
+<!--    }-->
+<!--  </script>-->
+  <script>
+  function showTab(tabId) {
+    // コンテンツ切替
+    document.querySelectorAll('.tab-content').forEach(el => {
+      el.classList.remove('active');
+    });
+    document.getElementById(tabId).classList.add('active');
+
+    // ボタン切替
+    document.querySelectorAll('.tab-button').forEach(el => {
+      el.classList.remove('active');
+      if (el.dataset.tab === tabId) {
+        el.classList.add('active');
+      }
+    });
+  }
+
+  function sortTable(th, colIndex) {
+    const table = th.closest("table");
+    const tbody = table.querySelector("tbody");
+    const rows = Array.from(tbody.querySelectorAll("tr"));
+
+    // 他の th の矢印を消す
+    table.querySelectorAll("th").forEach(h => {
+      if (h !== th) h.classList.remove("asc", "desc");
+    });
+
+    const asc = !th.classList.contains("asc");
+    th.classList.toggle("asc", asc);
+    th.classList.toggle("desc", !asc);
+
+    rows.sort((a, b) => {
+      const A = parseFloat(a.children[colIndex].innerText);
+      const B = parseFloat(b.children[colIndex].innerText);
+      return asc ? A - B : B - A;
+    });
+
+    rows.forEach(tr => tbody.appendChild(tr));
+  }
+
+  </script>
+
+</body>
+</html>
